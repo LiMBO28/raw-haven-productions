@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raw Haven Productions</title>
+<meta name="description" content="Raw Haven Productions is an independent production company from Los Angeles, founded by Raul Antonio Fontes and Armando Guaracha.">
+<meta property="og:title" content="Raw Haven Productions">
+<meta property="og:description" content="Short films and sketches by Raul Antonio Fontes and Armando Guaracha.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M18 12 L16 52 M46 10 L45 53 M8 33 L56 30' stroke='%23efece4' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Chalk filters: the seeds are swapped a few times a second by script.js so lines "boil" like hand-drawn animation -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="chalk" x="-5%" y="-25%" width="110%" height="150%">
+      <feTurbulence class="seed-a" type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence class="seed-b" type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  4 0 0 0 -0.85" result="dust"/>
+      <feComposite in="d" in2="dust" operator="in"/>
+    </filter>
+    <filter id="chalk-big" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence class="seed-a" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence class="seed-b" type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -0.6" result="dust"/>
+      <feComposite in="d" in2="dust" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <a class="wordmark" href="#top" aria-label="Raw Haven Productions home">
+    <span class="boil">Raw Haven</span>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">menu</button>
+  <nav id="menu">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#team">People</a>
+    <a href="#latest">Latest</a>
+    <a href="#connect">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <svg class="logo boil-big" viewBox="0 0 460 410" role="img" aria-label="Raw Haven Productions">
+      <g class="strokes" transform="translate(-16 0)">
+        <!-- R -->
+        <path pathLength="1" style="--i:0" d="M112 140 L128 14"/>
+        <path pathLength="1" style="--i:1" d="M124 18 C170 6 200 18 192 52 C186 80 150 84 118 80"/>
+        <path pathLength="1" style="--i:2" d="M144 82 L186 142"/>
+        <!-- a -->
+        <path pathLength="1" style="--i:3" d="M232 92 C214 84 200 100 204 122 C208 140 228 138 238 112"/>
+        <path pathLength="1" style="--i:4" d="M240 90 L236 140"/>
+        <!-- W -->
+        <path pathLength="1" style="--i:5" d="M252 18 L268 140 L308 60 L332 138 L380 10"/>
+      </g>
+      <g class="strokes thin">
+        <!-- H -->
+        <path pathLength="1" style="--i:6" d="M40 218 L38 322"/>
+        <path pathLength="1" style="--i:7" d="M112 216 L110 324"/>
+        <path pathLength="1" style="--i:8" d="M22 272 L128 268"/>
+        <!-- a -->
+        <path pathLength="1" style="--i:9" d="M176 262 C152 256 142 282 150 304 C158 322 178 318 186 292"/>
+        <path pathLength="1" style="--i:10" d="M188 260 L186 322"/>
+        <!-- V -->
+        <path pathLength="1" style="--i:11" d="M206 220 L238 324 L268 216"/>
+        <!-- E -->
+        <path pathLength="1" style="--i:12" d="M332 222 L288 220 L286 322 L336 324"/>
+        <path pathLength="1" style="--i:13" d="M288 272 L326 270"/>
+        <!-- N -->
+        <path pathLength="1" style="--i:14" d="M358 324 L360 222 L424 324 L426 220"/>
+      </g>
+      <text class="logo-sub" x="230" y="388" text-anchor="middle">PRODUCTIONS</text>
+    </svg>
+    <p class="intro">Independent short films and sketches from Los Angeles, made by Raul Antonio Fontes and Armando Guaracha.</p>
+    <p class="intro-links"><a href="#work">See the work</a><a href="#connect">Get in touch</a></p>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head reveal">
+      <h2>Work</h2>
+      <p class="sub">Everything here is on our YouTube channel. Pick one to watch.</p>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Filter work">
+      <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="chip" data-filter="film" role="tab" aria-selected="false">Films</button>
+      <button class="chip" data-filter="skit" role="tab" aria-selected="false">Skits</button>
+      <button class="chip" data-filter="extra" role="tab" aria-selected="false">Other</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="more"><a href="https://www.youtube.com/@Rawhavenproductions" target="_blank" rel="noopener">All videos on YouTube &rarr;</a></p>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about-grid reveal">
+      <h2>About</h2>
+      <div class="about-copy">
+        <p>Raw Haven Productions is an independent production company created by Raul Antonio Fontes and Armando Guaracha. The work ranges from dramatic shorts like <em>Blue</em>, <em>The Bike Thief</em> and <em>Hands of Stone</em> to the comedy short <em>The Audition</em> and a run of sketches.</p>
+        <p>They work in the Los Angeles area and regularly put out casting calls for local actors and crew.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <div class="section-head reveal">
+      <h2>People</h2>
+    </div>
+    <div class="people">
+      <article class="person reveal">
+        <h3>Armando Guaracha</h3>
+        <p class="role">Co-founder &middot; director &middot; writer &middot; editor &middot; actor</p>
+        <p>Filmmaker behind <em>Blue</em> and <em>The Bike Thief</em>, working across acting, directing, writing and editing on Raw Haven's projects.</p>
+        <ul class="links">
+          <li><a href="https://vimeo.com/arm4ndofilms" target="_blank" rel="noopener">Vimeo</a></li>
+          <li><a href="https://www.instagram.com/m4ndo2_/" target="_blank" rel="noopener">Instagram @m4ndo2_</a></li>
+          <li><a href="mailto:guarachaarmando14@gmail.com">Email</a></li>
+        </ul>
+      </article>
+      <article class="person reveal">
+        <h3>Raul Antonio Fontes</h3>
+        <p class="role">Co-founder &middot; producer &middot; director &middot; writer &middot; actor</p>
+        <p>Producer of <em>The Audition</em> and <em>Hands of Stone</em>. He also wrote and directed <em>The Audition</em> and appears in it as The Angry Neighbor.</p>
+        <ul class="links">
+          <li><a href="https://www.imdb.com/name/nm18805212/" target="_blank" rel="noopener">IMDb</a></li>
+          <li><a href="https://www.instagram.com/raulantoniofontes/" target="_blank" rel="noopener">Instagram @raulantoniofontes</a></li>
+          <li><a href="mailto:raulfontes@gmail.com">Email</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="latest">
+    <div class="latest reveal">
+      <p class="label">Latest project</p>
+      <h2>A short about grief, family and falling apart</h2>
+      <p>Alex is a former fighter and artist trying to keep his family together while quietly unraveling, turning to theft and graffiti as he carries grief and responsibility. His older brother Ben pushes him to step up, and an old gym friend, James, reminds him who he used to be.</p>
+      <p class="dim">Crime / drama &middot; shot around Los Angeles (Northridge, CA) in October 2026.</p>
+      <p><a class="btn" href="https://www.instagram.com/rawhavenproductions/" target="_blank" rel="noopener"><span>Follow along on Instagram</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="connect">
+    <div class="section-head reveal">
+      <h2>Contact</h2>
+      <p class="sub">Actors, crew, collaborators: write or message either of us.</p>
+    </div>
+    <ul class="contact-list reveal">
+      <li><a href="https://www.youtube.com/@Rawhavenproductions" target="_blank" rel="noopener"><span>YouTube</span><em>Raw Haven Production</em></a></li>
+      <li><a href="https://www.instagram.com/rawhavenproductions/" target="_blank" rel="noopener"><span>Instagram</span><em>@rawhavenproductions</em></a></li>
+      <li><a href="https://vimeo.com/arm4ndofilms" target="_blank" rel="noopener"><span>Vimeo</span><em>Armando Guaracha</em></a></li>
+      <li><a href="https://www.imdb.com/name/nm18805212/" target="_blank" rel="noopener"><span>IMDb</span><em>Raul Antonio Fontes</em></a></li>
+      <li><a href="mailto:guarachaarmando14@gmail.com"><span>Armando</span><em>guarachaarmando14@gmail.com</em></a></li>
+      <li><a href="mailto:raulfontes@gmail.com"><span>Raul</span><em>raulfontes@gmail.com</em></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <span class="wordmark small"><span class="boil">Raw Haven</span></span>
+  <p>&copy; <span id="year">2026</span> Raw Haven Productions. Films and videos belong to their creators.</p>
+  <a href="#top">Top &uarr;</a>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="modal-close" aria-label="Close video">close</button>
+  <div class="modal-box">
+    <div class="frame" id="frame"></div>
+    <div class="modal-info">
+      <h3 id="modal-title"></h3>
+      <a id="modal-link" target="_blank" rel="noopener">Open on YouTube &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
