@@ -19,13 +19,16 @@
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 
+  const hero = cv.parentElement;
+  let onScreen = true;
+
   function size() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = innerWidth; H = innerHeight;
+    W = hero.clientWidth; H = hero.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = Math.min(W * 0.36, H * 0.33);
-    cx0 = W / 2; cy0 = H * 0.55;
+    cx0 = W / 2; cy0 = H * 0.53;
   }
 
   // Rough hand-sketched coastlines as [lon, lat]
@@ -234,9 +237,10 @@
   if (reduce) return;
 
   const modal = document.getElementById("modal");
+  new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }).observe(hero);
   (function loop(t) {
     requestAnimationFrame(loop);
-    if (document.hidden || (modal && modal.classList.contains("open")) || t - last < 83) return;
+    if (document.hidden || !onScreen || (modal && modal.classList.contains("open")) || t - last < 83) return;
     last = t;
     draw(++tick);
   })(0);

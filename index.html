@@ -16,7 +16,6 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<canvas id="world" aria-hidden="true"></canvas>
 
 <!-- Chalk filters: the seeds are swapped a few times a second by script.js so lines "boil" like hand-drawn animation -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -56,6 +55,7 @@
 
 <main id="main">
   <section class="hero">
+    <canvas id="world" aria-hidden="true"></canvas>
     <svg class="logo boil-big" viewBox="0 0 460 410" role="img" aria-label="Raw Haven Productions">
       <g class="strokes" transform="translate(-16 0)">
         <!-- R -->
@@ -112,7 +112,7 @@
     <div class="about-grid reveal">
       <h2>About</h2>
       <div class="about-copy">
-        <p>Raw Haven Productions is an independent production company created by Raul Antonio Fontes and Armando Guaracha. The work ranges from dramatic shorts like <em>Blue</em>, <em>The Bike Thief</em> and <em>Hands of Stone</em> to the comedy short <em>The Audition</em> and a run of sketches.</p>
+        <p>Raw Haven Productions is an independent production company created by Raul Antonio Fontes and Armando Guaracha. The work ranges from dramatic shorts like <em>Blue</em>, <em>The Bike Thief</em> and <em>Hands of Stone</em> to <em>The Audition</em> and a run of sketches.</p>
         <p>They work in the Los Angeles area and regularly put out casting calls for local actors and crew.</p>
       </div>
     </div>
@@ -149,10 +149,13 @@
   <section class="section" id="latest">
     <div class="latest reveal">
       <p class="label">Latest project</p>
-      <h2>A short about grief, family and falling apart</h2>
-      <p>Alex is a former fighter and artist trying to keep his family together while quietly unraveling, turning to theft and graffiti as he carries grief and responsibility. His older brother Ben pushes him to step up, and an old gym friend, James, reminds him who he used to be.</p>
-      <p class="dim">Crime / drama &middot; shot around Los Angeles (Northridge, CA) in October 2026.</p>
-      <p><a class="btn" href="https://www.instagram.com/rawhavenproductions/" target="_blank" rel="noopener"><span>Follow along on Instagram</span></a></p>
+      <h2>The Audition</h2>
+      <p>An actor is trying to record an audition, but he keeps getting interrupted.</p>
+      <p class="dim">Short film &middot; 2026 &middot; Written and directed by Raul Antonio Fontes<br>Starring Paula Acosta, Fernando Cavazos, Raul Antonio Fontes, Ariana Johnson and Ewan Sabri</p>
+      <p class="actions">
+        <button class="btn" id="watch-audition" type="button"><span>Watch the film</span></button>
+        <a class="btn" href="https://www.imdb.com/title/tt44074007/" target="_blank" rel="noopener"><span>View on IMDb</span></a>
+      </p>
     </div>
   </section>
 

@@ -82,6 +82,8 @@ document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click"
 
 $("#year").textContent = new Date().getFullYear();
 
+$("#watch-audition").addEventListener("click", () => openModal(works.find(w => w.id === "GMyq2UI6MyE")));
+
 // Nav
 const menu = $("#menu"), btn = $(".menu-btn");
 btn.addEventListener("click", () => {
