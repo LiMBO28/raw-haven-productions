@@ -116,6 +116,10 @@ h2 { font: 400 clamp(40px, 6vw, 64px)/1.1 var(--head); position: relative; displ
 .latest h2 { font-size: clamp(30px, 4.2vw, 46px); margin-bottom: 22px; }
 .latest p { margin-bottom: 14px; color: #d3d0c7; }
 .latest .dim { color: var(--dim); margin-bottom: 26px; }
+.cast { margin: 0 0 30px; max-width: 520px; }
+.cast li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid #ffffff14; }
+.cast span { font: 500 15px var(--cond); letter-spacing: .14em; text-transform: uppercase; }
+.cast em { font-style: normal; color: var(--dim); font-size: 15px; text-align: right; }
 .btn { position: relative; display: inline-block; padding: 12px 24px; text-decoration: none; font: 500 14px var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--chalk); }
 .btn:hover { text-decoration: none; }
 .btn::before { content: ""; position: absolute; inset: 0; border: 2px solid #efece4cc; border-radius: 6px 3px 8px 4px / 4px 8px 3px 6px; filter: url(#chalk); transition: .2s; }
