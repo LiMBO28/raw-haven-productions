@@ -21,6 +21,9 @@ em { font-style: italic; }
 .boil { filter: url(#chalk); }
 .boil-big { filter: url(#chalk-big); }
 
+/* Animated chalk globe behind everything (world.js) */
+#world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .6; }
+
 .skip { position: absolute; left: -999px; top: 0; background: var(--chalk); color: var(--bg); padding: 10px 14px; z-index: 100; }
 .skip:focus { left: 8px; top: 8px; }
 
