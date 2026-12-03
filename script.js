@@ -30,6 +30,40 @@ if (!reduceMotion) {
   }, 140);
 }
 
+// Hero entrance: static, the frame stamps down, the letters slam in one at a time (each with a shake and a flash),
+// then the tagline types out. Afterwards the badge glitches now and then.
+(function heroIntro() {
+  const hero = $(".hero"), tag = $(".b-tag"), badge = $(".badge"), flash = $(".flash");
+  if (!hero || !tag) return;
+  const text = tag.textContent;
+  tag.textContent = "";
+  [...text].forEach(ch => {
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    t.textContent = ch;
+    tag.appendChild(t);
+  });
+  if (reduceMotion) return;
+  const impact = () => {
+    hero.classList.remove("shake"); void hero.offsetWidth; hero.classList.add("shake");
+    flash.classList.remove("on"); void flash.offsetWidth; flash.classList.add("on");
+  };
+  const start = () => {
+    if (hero.classList.contains("go")) return;
+    hero.classList.add("go");
+    // matches the animation delays in styles.css (slam lands ~70% into its .3s run)
+    [.55, 1.16, 1.51, 1.86].forEach(t => setTimeout(impact, t * 1000));
+    // type the tagline one character at a time (CSS can't animate tspan fill reliably in every browser)
+    tag.querySelectorAll("tspan").forEach((t, i) => setTimeout(() => t.classList.add("on"), 2150 + i * 45));
+    const glitch = () => {
+      if (!document.hidden) { badge.classList.add("glitch"); setTimeout(() => badge.classList.remove("glitch"), 250); }
+      setTimeout(glitch, 5000 + Math.random() * 5000);
+    };
+    setTimeout(glitch, 4500);
+  };
+  // wait for the display fonts so the letters don't swap mid-slam, but never longer than 1.5 s
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(start);
+})();
+
 function render(filter = "all") {
   grid.innerHTML = "";
   works.filter(w => filter === "all" || w.type === filter).forEach((w, i) => {

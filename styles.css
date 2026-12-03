@@ -43,17 +43,62 @@ nav a { font: 500 14px var(--cond); letter-spacing: .2em; text-transform: upperc
 nav a:hover { color: var(--chalk); text-decoration: underline wavy; text-underline-offset: 6px; }
 .menu-btn { display: none; background: none; border: 0; color: var(--chalk); font: 500 14px var(--cond); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
 
-/* Hero: the logo is drawn stroke by stroke in stepped frames */
-.hero { position: relative; min-height: calc(100svh - 64px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 20px 64px; }
-.logo { width: min(460px, 82vw); height: auto; overflow: visible; }
-.logo .strokes path { fill: none; stroke: var(--chalk); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
-  animation: draw .28s steps(7) forwards; animation-delay: calc(var(--i) * .22s + .3s); }
-.logo .strokes.thin path { stroke-width: 8; }
-.logo-sub { font: 500 18px var(--cond); letter-spacing: 8px; fill: var(--chalk); opacity: 0; animation: chalk-in .5s steps(4) 3.7s forwards; }
-@keyframes draw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
-@keyframes chalk-in { from { opacity: 0; } to { opacity: 1; } }
+/* Hero badge: a worn screen-print mark that slams in like a 90s wrestling entrance (sequence driven by script.js) */
+.hero { position: relative; min-height: calc(100svh - 64px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 20px 64px; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .07;
+  background: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 4px); }
+.badge-wrap { width: min(620px, 90vw); }
+.badge { width: 100%; height: auto; overflow: visible; display: block; }
+.b-frame, .b-l { transform-box: fill-box; transform-origin: center; }
+.b-frame { opacity: 0; }
+.b-l { opacity: 0; font-family: "Archivo Black", "Arial Black", Impact, sans-serif; font-size: 190px; fill: var(--chalk); transform: rotate(var(--r)) scale(1, 1.22); }
+.b-big { font-size: 236px; }
+.b-tag { font: 400 33px "Special Elite", "Courier New", monospace; letter-spacing: 3px; fill: var(--chalk); }
+.b-tag tspan { fill-opacity: 0; }
+.b-tag tspan.on { fill-opacity: 1; }
 
-.intro, .intro-links { opacity: 0; animation: chalk-in .6s steps(5) 4.1s forwards; }
+.hero.go .b-frame { animation: stamp .42s cubic-bezier(.2, .9, .3, 1.3) .35s forwards; }
+.hero.go #l1 { animation: slam .3s cubic-bezier(.3, 1.5, .5, 1) .95s forwards; }
+.hero.go #l2 { animation: slam .3s cubic-bezier(.3, 1.5, .5, 1) 1.3s forwards; }
+.hero.go #l3 { animation: slam .3s cubic-bezier(.3, 1.5, .5, 1) 1.65s forwards; }
+@keyframes stamp { 0% { opacity: 0; transform: scale(1.18); } 30% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes slam {
+  0% { opacity: 0; transform: rotate(var(--r)) scale(3.2, 3.9); }
+  40% { opacity: 1; }
+  100% { opacity: 1; transform: rotate(var(--r)) scale(1, 1.22); }
+}
+
+
+.hero.shake .badge-wrap { animation: shake .26s linear; }
+@keyframes shake {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-7px, 5px); } 40% { transform: translate(6px, -6px); }
+  60% { transform: translate(-4px, 3px); } 80% { transform: translate(3px, -2px); } 100% { transform: translate(0, 0); }
+}
+.flash { position: absolute; inset: 0; z-index: 3; background: #efece4; opacity: 0; pointer-events: none; }
+.flash.on { animation: flash .22s ease-out; }
+@keyframes flash { from { opacity: .32; } to { opacity: 0; } }
+
+/* VHS static at the start of the entrance, then a faint grain that stays */
+.static { position: absolute; inset: -20%; z-index: 2; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: static-move .18s steps(3) infinite; }
+.hero.go .static { animation: static-move .18s steps(3) infinite, static-fade 3s ease-out forwards; }
+@keyframes static-move { 0% { transform: translate(0, 0); } 33% { transform: translate(-7%, 4%); } 66% { transform: translate(5%, -6%); } 100% { transform: translate(-3%, 2%); } }
+@keyframes static-fade { 0% { opacity: .55; } 12% { opacity: .25; } 18% { opacity: .5; } 45% { opacity: .18; } 100% { opacity: .05; } }
+
+/* Every few seconds the badge glitches: a jump and a red/cyan split, like a bad tape */
+.badge.glitch { animation: glitch .24s steps(2); }
+@keyframes glitch {
+  0% { transform: translate(4px, -2px) skewX(-6deg); filter: drop-shadow(4px 0 #ff2a2a) drop-shadow(-4px 0 #2ae4ff); }
+  50% { transform: translate(-5px, 2px) skewX(4deg); filter: drop-shadow(-3px 0 #ff2a2a) drop-shadow(3px 0 #2ae4ff); }
+  100% { transform: none; filter: none; }
+}
+
+@keyframes chalk-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes draw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+
+.intro, .intro-links { opacity: 0; }
+.hero.go .intro, .hero.go .intro-links { animation: chalk-in .6s steps(5) 3.2s forwards; }
 .intro { max-width: 440px; margin-top: 40px; color: var(--dim); }
 .intro-links { margin-top: 22px; display: flex; gap: 28px; justify-content: center; font: 500 14px var(--cond); letter-spacing: .2em; text-transform: uppercase; }
 .intro-links a { text-decoration: none; border-bottom: 1px solid #efece455; padding-bottom: 3px; }
@@ -172,7 +217,9 @@ h2 { font: 400 clamp(40px, 6vw, 64px)/1.1 var(--head); position: relative; displ
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .logo .strokes path { stroke-dashoffset: 0; opacity: 1; }
-  .logo-sub, .intro, .intro-links, .reveal, .card { opacity: 1; }
+  .b-frame, .b-l, .intro, .intro-links, .reveal, .card { opacity: 1; }
+  .b-tag tspan { fill-opacity: 1; }
+  .b-l { transform: rotate(var(--r)) scale(1, 1.22); }
+  .static { display: none; }
   .ul path { stroke-dashoffset: 0; }
 }

@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Cpath d='M18 12 L16 52 M46 10 L45 53 M8 33 L56 30' stroke='%23efece4' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@400;500&family=Permanent+Marker&family=Archivo+Black&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -33,6 +33,21 @@
       <feTurbulence class="seed-b" type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="grain"/>
       <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.4 0 0 0 -0.6" result="dust"/>
       <feComposite in="d" in2="dust" operator="in"/>
+    </filter>
+    <!-- Hero badge: ragged, ink-bled edges plus small knocked-out specks, like a worn screen print -->
+    <filter id="grunge" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="2" seed="3" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 0 0 0 -11.1" result="holes"/>
+      <feComposite in="d" in2="holes" operator="out"/>
+    </filter>
+    <filter id="grunge-frame" x="-6%" y="-8%" width="112%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="5" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 0 0 0 -11.4" result="holes"/>
+      <feComposite in="d" in2="holes" operator="out"/>
     </filter>
   </defs>
 </svg>
@@ -56,36 +71,22 @@
 <main id="main">
   <section class="hero">
     <canvas id="world" aria-hidden="true"></canvas>
-    <svg class="logo boil-big" viewBox="0 0 460 410" role="img" aria-label="Raw Haven Productions">
-      <g class="strokes" transform="translate(-16 0)">
-        <!-- R -->
-        <path pathLength="1" style="--i:0" d="M112 140 L128 14"/>
-        <path pathLength="1" style="--i:1" d="M124 18 C170 6 200 18 192 52 C186 80 150 84 118 80"/>
-        <path pathLength="1" style="--i:2" d="M144 82 L186 142"/>
-        <!-- a -->
-        <path pathLength="1" style="--i:3" d="M232 92 C214 84 200 100 204 122 C208 140 228 138 238 112"/>
-        <path pathLength="1" style="--i:4" d="M240 90 L236 140"/>
-        <!-- W -->
-        <path pathLength="1" style="--i:5" d="M252 18 L268 140 L308 60 L332 138 L380 10"/>
-      </g>
-      <g class="strokes thin">
-        <!-- H -->
-        <path pathLength="1" style="--i:6" d="M40 218 L38 322"/>
-        <path pathLength="1" style="--i:7" d="M112 216 L110 324"/>
-        <path pathLength="1" style="--i:8" d="M22 272 L128 268"/>
-        <!-- a -->
-        <path pathLength="1" style="--i:9" d="M176 262 C152 256 142 282 150 304 C158 322 178 318 186 292"/>
-        <path pathLength="1" style="--i:10" d="M188 260 L186 322"/>
-        <!-- V -->
-        <path pathLength="1" style="--i:11" d="M206 220 L238 324 L268 216"/>
-        <!-- E -->
-        <path pathLength="1" style="--i:12" d="M332 222 L288 220 L286 322 L336 324"/>
-        <path pathLength="1" style="--i:13" d="M288 272 L326 270"/>
-        <!-- N -->
-        <path pathLength="1" style="--i:14" d="M358 324 L360 222 L424 324 L426 220"/>
-      </g>
-      <text class="logo-sub" x="230" y="388" text-anchor="middle">PRODUCTIONS</text>
-    </svg>
+    <div class="static" aria-hidden="true"></div>
+    <div class="flash" aria-hidden="true"></div>
+    <div class="badge-wrap">
+      <svg class="badge" viewBox="0 0 600 400" role="img" aria-label="Raw Haven Productions">
+        <g class="b-frame">
+          <rect x="30" y="30" width="540" height="340" fill="#060606" fill-opacity=".9"/>
+          <rect x="24" y="24" width="552" height="352" fill="none" stroke="#efece4" stroke-width="17" filter="url(#grunge-frame)"/>
+        </g>
+        <g filter="url(#grunge)">
+          <text class="b-l" id="l1" x="152" y="272" style="--r:-3deg" text-anchor="middle">r</text>
+          <text class="b-l b-big" id="l2" x="300" y="244" style="--r:2deg" text-anchor="middle">H</text>
+          <text class="b-l" id="l3" x="458" y="220" style="--r:-4deg" text-anchor="middle">p</text>
+          <text class="b-tag" x="300" y="344" text-anchor="middle">raw haven productions</text>
+        </g>
+      </svg>
+    </div>
     <p class="intro">Independent short films and sketches from Los Angeles, made by Raul Antonio Fontes and Armando Guaracha.</p>
     <p class="intro-links"><a href="#work">See the work</a><a href="#connect">Get in touch</a></p>
   </section>
